@@ -142,7 +142,8 @@ while [[ $# -gt 0 ]]; do
   [[ "$url" =~ http ]] || url="https://$url"
 
   if [[ -z "$list" ]]; then
-    [[ -n "$USECACHE" && -s "$base/$PAGE" ]] || curl -sL "$url" > "$base/$PAGE"
+    # Some domains poorly configured do a curl redirect so we have to pull this heavy asshole move
+    [[ -n "$USECACHE" && -s "$base/$PAGE" ]] || google-chrome --headless --no-sandbox --disable-gpu "$url" > "$base/$PAGE"
     list=$(grep -Po "$regex" "$base/$PAGE" | sort | uniq)
   fi
 
